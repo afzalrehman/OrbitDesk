@@ -1,0 +1,10 @@
+article{cursor:pointer}article:hover,article.pinned{border-color:#837bdd}article.pinned{box-shadow:inset 4px 0 #5046b4}article button{padding:6px 10px;font-size:13px;margin-right:5px}
+dialog{--panel:white;--raised:#edf1fb;--line:#ccd4e7;--accent:#5046b4;--ink:#182342;--muted:#526381;color:var(--ink);border:0;border-radius:16px;width:min(680px,96vw);padding:20px;max-height:94dvh;overflow-wrap:anywhere}
+dialog::backdrop{background:#111a3866}dialog:has(.workbook){width:96vw}
+dialog header{gap:10px;padding-bottom:10px;border-bottom:1px solid #dde2f1;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label{min-width:0}.fields :disabled{opacity:1;color:inherit;background:#f4f6fb}
+.description{white-space:pre-wrap}.attachment{display:block;width:100%;text-align:left;margin:6px 0}
+dialog img,dialog video,.log{display:block;width:100%;max-height:60dvh;object-fit:contain;margin-bottom:12px}.log{height:48dvh;font:14px monospace}
+.workbook{display:flex;flex-direction:column;height:65dvh}.book-bar{flex-wrap:wrap}.work-button{display:inline-flex;align-items:center;gap:4px}dialog [role=alert]{color:#a43832}
+@media(max-width:520px){dialog{padding:12px}.fields{grid-template-columns:minmax(0,1fr)}dialog button{padding:7px;font-size:13px}}
+.uploadBox{display:grid;gap:8px;background:#f4f6fb;border:1px dashed #abb8d8;border-radius:12px;padding:12px;margin-bottom:12px}.uploadBox label,#uploads label{min-width:0}.uploadBox input,#uploads input{width:100%}.uploadBox button{background:#5046b4;color:white}

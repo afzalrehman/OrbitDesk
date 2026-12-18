@@ -1,0 +1,2 @@
+export type ActivityRow=GuestActivity & {id:number;read:boolean};
+export type GuestActivity={projectId:number;taskId:number;created:string;guest:string;project:string;title:string;action:string;time:number};

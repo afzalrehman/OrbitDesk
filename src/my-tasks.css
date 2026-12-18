@@ -1,0 +1,80 @@
+.desktop-content > .dashboard-workspace {
+  max-width: 72rem;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+.dashboard-tabs { margin-bottom: 0; }
+.my-tasks { display: grid; gap: 14px; font-size: 13px; }
+.my-tasks-heading { min-height: 58px; }
+.my-tasks-upcoming { display: grid; gap: 10px; }
+.my-tasks-upcoming-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.my-tasks-upcoming-heading h2 { color: var(--ink); font-size: 17px; font-weight: 650; }
+.my-tasks-upcoming-heading p, .my-tasks-upcoming-heading label { color: var(--muted); font-size: 12px; }
+.my-tasks-upcoming-heading label { display: flex; align-items: center; gap: 8px; }
+.my-tasks-upcoming-heading input { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.my-task-list.upcoming .my-task-list-heading[data-drop] { box-shadow: inset 0 -2px var(--accent); }
+.my-tasks-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+}
+.my-tasks-toggle input { accent-color: var(--accent); }
+.my-tasks-success {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.my-tasks-success svg { color: var(--accent); flex-shrink: 0; }
+.my-task-list-heading, .my-task-list-heading > div { display: flex; align-items: center; gap: 7px; }
+.my-task-list-heading { min-height: 44px; justify-content: space-between; gap: 13px; padding: 8px 13px; color: var(--ink); }
+.my-task-list-heading h2 { font-size: 15px; font-weight: 650; }
+.my-task-list-heading svg { color: var(--accent); }
+.my-task-list.overdue .my-task-list-heading svg, .my-task-list.overdue .my-task-details time { color: #ffc0ae; }
+[data-theme="light"] .my-task-list.overdue .my-task-list-heading svg,
+[data-theme="light"] .my-task-list.overdue .my-task-details time { color: #9a3c26; }
+.my-task-list-date { color: var(--muted); font-size: 11px; }
+.my-task-count { color: var(--muted); background: var(--raised); padding: 2px 6px; border-radius: 4px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.my-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 91px 113px 243px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 13px;
+  min-height: 55px;
+  border-top: 1px solid var(--line);
+}
+.my-task-row:hover { background: color-mix(in srgb, var(--raised) 48%, var(--panel)); }
+.my-task-list[data-receiving] .my-task-list-heading { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.my-task-empty[data-drop] { box-shadow: inset 0 2px var(--accent); }
+.my-task-row[data-drop="before"] { box-shadow: inset 0 2px var(--accent); }
+.my-task-row[data-drop="after"] { box-shadow: inset 0 -2px var(--accent); }
+.my-task-leading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.my-task-name { min-width: 0; }
+.my-task-row .work-status { justify-self: start; }
+.my-task-actions { gap: 5px; flex-wrap: wrap; }
+.my-task-date-action { border: 1px solid var(--line); min-height: 32px; }
+.my-task-row .my-task-complete svg { color: var(--accent); }
+.my-task-open { display: flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; color: var(--ink); font-weight: 650; text-align: left; }
+.my-task-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.my-task-open svg { flex-shrink: 0; color: var(--muted); }
+.my-task-open:hover { color: var(--accent); }
+.my-task-project { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; margin-top: 3px; overflow-wrap: anywhere; }
+.my-task-project i { width: 7px; height: 7px; border-radius: 100%; flex-shrink: 0; }
+.my-task-unassigned { white-space: nowrap; }
+.my-task-details { display: grid; gap: 2px; justify-items: start; font-size: 11px; color: var(--muted); }
+.my-task-empty { display: flex; align-items: center; gap: 8px; min-height: 55px; padding: 10px 13px; color: var(--muted); border-top: 1px solid var(--line); font-size: 12px; }

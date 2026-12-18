@@ -1,0 +1,22 @@
+.task-performance { padding: 16px; color: var(--ink); }
+.task-performance-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.task-performance-heading h2 { font-size: 17px; font-weight: 650; }
+.task-performance-heading p { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.task-performance-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.task-performance-summary { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; text-align: left; }
+button.task-performance-summary:hover, .task-performance-summary[aria-pressed="true"] { border-color: var(--accent); }
+.task-performance-summary span, .task-performance-summary small { color: var(--muted); font-size: 12px; }
+.task-performance-summary strong { font-size: 24px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.task-performance-table { overflow-x: auto; }
+.task-performance-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.task-performance-table :is(th, td) { padding: 6px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
+.task-performance-table th { color: var(--muted); font-weight: 600; }
+.task-performance-table tr.selected { background: var(--canvas); }
+.task-performance-heading .work-actions { flex-wrap: wrap; }
+.task-performance-heading select { max-width: min(52vw, 240px); }
+.task-completed-cell { display: flex; gap: 8px; align-items: center; min-width: 70px; }
+.task-completed-bar { width: min(12vw, 110px); height: 5px; border-radius: 8px; background: var(--line); overflow: hidden; }
+.task-completed-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.task-order-badge { flex: none; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; color: var(--accent); font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.task-order-fields { flex-wrap: wrap; }
+.task-order-fields > label { min-width: 108px; }

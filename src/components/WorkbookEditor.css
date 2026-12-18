@@ -1,0 +1,40 @@
+.task-image-stage:has(.workbook){display:block;overflow:hidden}
+.task-media-content.workbook{align-items:stretch;padding:7px;gap:6px;min-width:0;color:var(--ink)}
+.book-bar{display:flex;align-items:center;gap:5px;font-size:12px;flex-wrap:wrap}
+.book-bar b{color:var(--accent);min-width:35px}
+.book-bar span{flex:1;min-width:45px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.book-bar select{max-width:145px}
+.book-bar button:not(.work-button){padding:2px 7px;border-radius:4px;background:var(--raised);font-weight:bold}
+.book-bar button:disabled{opacity:.45}
+.excel-inline{display:block;margin:3px auto 0;font-size:11px;color:var(--accent);font-weight:600}
+.excel-inline:hover{text-decoration:underline}
+.book-grid{overflow-anchor:none;overflow:auto;flex:1;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.book-grid table{border-collapse:separate;border-spacing:0;width:max-content}
+.book-grid th,.book-grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+.book-grid td input{height:28px;box-sizing:border-box}.book-grid th{background:var(--raised);position:sticky;left:0;min-width:45px;padding:4px;font-size:11px;text-align:center;z-index:1;color:var(--muted)}
+.book-grid thead th{top:0;z-index:2;left:auto}
+.book-grid thead th:first-child{left:0;z-index:3}
+.work-dialog .book-grid input{display:block;border:none!important;border-radius:0;min-height:28px;width:145px;font:12px "Segoe UI",sans-serif;padding:5px 7px;background:transparent!important;color:var(--ink)}
+.book-grid td[data-edited=true]{background:color-mix(in srgb,#25c48e 15%,var(--panel))}
+.work-dialog .book-grid input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.work-dialog .book-grid input:read-only{color:var(--accent)}
+@media(max-width:620px){.book-bar .work-button{padding:4px;font-size:11px}.book-bar select{max-width:90px}.book-bar [role=status]{flex-basis:100%}.task-image-preview:has(.workbook){width:calc(100vw - 16px)}}
+
+.work-dialog .cell-address{width:68px;text-align:center;padding:3px;color:var(--accent);font-weight:600}
+.book-grid input{scroll-margin:34px 0 0 45px}
+.book-grid{scroll-padding-top:30px}
+.book-bar a label{cursor:pointer}
+@media(max-width:620px){
+ .work-dialog.task-image-preview:has(.workbook):not(.fullscreen){max-width:calc(100vw - 8px);width:calc(100vw - 8px);max-height:calc(100vh - 8px)}
+ .task-image-preview:has(.workbook) .task-image-preview-body{padding:4px}
+ .task-image-preview:has(.workbook) header{padding:4px 10px}
+ .task-image-preview:has(.workbook):not(.fullscreen) .task-image-stage{height:calc(100vh - 98px)}
+ .book-bar a label{display:none}
+ .book-bar:first-child{flex-wrap:nowrap}
+ .work-dialog .book-bar span{min-width:0}
+ .book-bar{gap:3px;font-size:11px}
+ .work-dialog .cell-address{width:52px}
+ .task-media-content.workbook{padding:4px;gap:4px}
+ .work-dialog .book-grid input{width:145px}
+ .book-grid th{min-width:33px}
+}

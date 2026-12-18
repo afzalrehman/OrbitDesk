@@ -1,0 +1,87 @@
+{
+  "name": "daily-maintain-routine",
+  "version": "1.0.0",
+  "description": "Windows desktop app for projects, tasks, focus sessions and team collaboration",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && wait-on http://localhost:5175 && electron . --dev-renderer",
+    "build:electron": "tsc -p tsconfig.electron.json && esbuild scripts/daily-backup.cjs --bundle --platform=node --outfile=dist-electron/daily-backup.cjs && esbuild src/guest.tsx --bundle --platform=browser --jsx=automatic --minify --outfile=dist-electron/guest-web.js",
+    "build:renderer": "vite build",
+    "test": "npm run build:electron && node --test test/db.test.cjs test/backup.test.cjs test/daily-backup.test.cjs test/collaboration.test.cjs test/native-excel.test.cjs test/guest.test.cjs test/inbox.test.cjs",
+    "test:desktop": "npm run build && node test/desktop-smoke.cjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.dailymaintainroutine.app",
+    "productName": "OrbitDesk",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "build/icon.png",
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/sql.js/dist/sql-wasm.wasm",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.468.0",
+    "nodemailer": "^6.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "sql.js": "^1.12.0",
+    "ssf": "^0.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.2"
+  }
+}

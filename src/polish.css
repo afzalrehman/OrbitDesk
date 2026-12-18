@@ -1,0 +1,73 @@
+.projects-view,.detail-view,.breakdown-view {grid-template-columns:minmax(0,1fr);max-width:1380px;padding-inline:clamp(18px,2.3vw,34px)}
+.project-browser .work-toolbar {padding:0 0 15px;min-height:0}
+.project-results {margin-left:auto;font-size:12px;color:var(--muted)}
+.project-browser .pending-filter[aria-pressed=true],.settings-jump button:hover {background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent)}
+.project-tiles {display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:16px}
+.project-tile,.breakdown-body,.detail-view .work-panel,.utility-page .work-panel,.my-tasks .work-panel,.breakdown-stat {border-radius:14px;box-shadow:0 3px 10px #10143406}
+.project-tile {padding:17px 18px 12px;transition:border-color .15s;position:relative}
+.project-tile:hover {border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.project-tile .work-project-link:after {content:"";position:absolute;inset:0;border-radius:14px}
+.project-tile .work-project-link strong {font-size:16px}
+.project-tile .project-arrow {margin-left:auto;flex:none;color:var(--muted)}
+.project-tile footer,.tile-progress {display:flex;align-items:center;font-size:12px;color:var(--muted);gap:7px}
+.tile-progress {flex-wrap:wrap;margin:21px 0 17px}
+.tile-progress b {margin-left:auto;color:var(--ink)}
+.tile-progress div,.detail-meter,.distribution button div {flex-basis:100%;height:7px;background:var(--line);border-radius:8px;overflow:hidden;display:flex}
+.detail-meter {flex-basis:110px}
+.project-tile footer {border-top:1px solid var(--line);padding-top:11px}
+.project-tile footer button {position:relative;margin-left:auto;color:var(--accent)}
+.detail-view .work-heading {padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px 14px 0 0}
+.detail-view .work-meta {margin-top:-17px;border:1px solid var(--line);padding:10px 20px;background:var(--panel);border-radius:0 0 14px 14px}
+.breakdown-stat {position:relative;padding:14px 17px;gap:5px;font-size:13px}
+.breakdown-stat::before {content:"";width:9px;height:9px;border-radius:50%;position:absolute;right:16px;top:18px;background:var(--accent)}
+.breakdown-stat:nth-child(2)::before {background:#edab48}
+.breakdown-stat:nth-child(3)::before {background:#1db49c}
+.breakdown-stat:nth-child(4)::before {background:#ed7283}
+.breakdown-filters label {flex:1 1 124px}
+.distribution {display:grid;grid-template-columns:1.4fr 1fr;border-block:1px solid var(--line)}
+.distribution>div {min-width:0;padding:14px 18px}
+.distribution>div+div {border-left:1px solid var(--line)}
+.distribution h2 {display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:14px;margin-bottom:8px}
+.distribution small {display:flex;align-items:center;gap:5px;color:var(--muted);font-weight:400}
+.distribution small i {width:9px;height:9px;border-radius:50%;background:#21b49f;margin-left:8px}
+.distribution small i+i,.people-chart i+i {background:#eba74b}
+.people-chart {max-height:140px;overflow:auto}
+.distribution button {display:grid;grid-template-columns:30% 1fr auto;align-items:center;width:100%;gap:12px;min-height:28px;text-align:left;font-size:12px}
+.distribution button:hover {color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.distribution button span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.distribution button div {height:9px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.distribution button b {min-width:55px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.people-chart i:first-child {background:#21b49f}
+.distribution .mix-line {grid-template-columns:58px 1fr 80px;text-transform:capitalize}
+.mix-line.high i {background:#e96d82}
+.mix-line.medium i {background:#9183ef}
+.mix-line.low i {background:#5a9bd8}
+.report-caption {font-size:12px;color:var(--muted);padding:10px 16px}
+.breakdown-table td {padding-block:14px}
+.breakdown-table .breakdown-completed strong {color:var(--success,var(--ink))}
+.utility-page {color:var(--ink);font-size:13px}
+.utility-page>div:first-child h2 {font-size:27px;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.utility-page>div:first-child p {font-size:13px;color:var(--muted);margin-top:5px}
+.utility-page :is(.bg-slate-900,.rounded-2xl.border) {background-color:var(--panel);border-color:var(--line)}
+.utility-page .rounded-2xl.border {border-radius:14px}
+.preferences>div:first-child {position:sticky;top:-20px;z-index:6;background:var(--canvas);padding:15px 0 12px;border-bottom:1px solid var(--line)}
+.preferences>* {scroll-margin-top:100px}
+.settings-jump {display:flex;gap:6px;flex-wrap:wrap}
+.settings-jump button {background:var(--panel);padding:7px 15px;border:1px solid var(--line);border-radius:9px;font-weight:600}
+.my-task-list-heading {background:color-mix(in srgb,var(--accent) 6%,var(--panel));border-radius:13px 13px 0 0}
+.my-task-list.overdue .my-task-list-heading {background:color-mix(in srgb,#ed7864 8%,var(--panel))}
+.my-task-list.today .my-task-list-heading {background:color-mix(in srgb,#18bc97 8%,var(--panel))}
+@media(max-width:1100px){.distribution>div {padding:12px}.breakdown-stat {padding:12px}.breakdown-stat::before{display:none}.breakdown-table :is(th,td){padding-inline:7px}.detail-meter{display:none}}
+.project-tile small,.breakdown-stat small {font-size:12px}
+.utility-page button.bg-cyan-500 {background:var(--accent);color:var(--canvas)}
+.utility-page button.bg-cyan-500:hover {filter:brightness(1.09)}
+@media(max-width:1320px){
+ .project-task-panel .task-table {min-width:860px}
+ .project-task-panel .task-table :is(th,td) {padding-inline:5px}
+ .project-task-panel .task-table th:nth-child(2) {width:87px}
+ .project-task-panel .task-table th:nth-child(3),.project-task-panel .task-table th:nth-child(4) {width:98px}
+ .project-task-panel .task-table th:nth-child(5),.project-task-panel .task-table th:nth-child(6) {width:90px}
+ .project-task-panel .task-table th:nth-child(7) {width:65px}
+ .project-task-panel .task-table th:last-child {width:130px}
+ .project-task-panel .task-table .work-icon {width:26px;min-width:26px}
+}

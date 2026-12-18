@@ -1,0 +1,12 @@
+.collab,.collab-controls,.collab-log{display:grid;gap:14px;min-width:0}
+.collab-controls,.collab-log{padding:18px 20px;overflow-wrap:anywhere}
+.collab h2{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16px}
+.collab h2 svg,.collab code{color:var(--accent)}
+.collab p,.collab small,.command-preview{display:block;font-size:12px;line-height:1.6;color:var(--muted)}
+.collab-row{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.collab-row>input,.collab-row label{flex:1;display:grid;gap:6px;min-width:140px}
+.collab-row label span{display:flex;gap:7px;align-items:center}
+.collab-log article{display:flex;gap:18px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line)}
+.collab-log .work-table th:first-child{width:24%}
+.command-preview{padding:8px 12px;border-radius:7px;background:var(--panel);overflow-wrap:anywhere}
+.workspace-options img{object-fit:contain;flex-shrink:0}

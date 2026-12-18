@@ -1,0 +1,56 @@
+# Generated output and dependencies
+node_modules/
+dist/
+dist-electron/
+release/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+*.zip
+*.exe
+*.blockmap
+
+# Local app data, recovery work and user files
+recovery-*/
+Recovery Key/
+Daily Backups/
+BackupTest/
+Archives/
+File inbox/
+task-images/
+Excel edits/
+*.sqlite*
+*.db
+*.db-*
+*.dmrbackup*
+*.image
+*.part
+*.partial
+*.tmp
+passphrase.txt
+project.dmr.json
+.dmr*/
+local-backup*.json
+repo-*.json
+*.xlsx
+!test/fixtures/sample.xlsx
+
+# Environment, editor and signing files
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.crt
+*.credentials.json
+ngrok.yml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

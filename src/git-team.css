@@ -1,0 +1,41 @@
+.collab{grid-template-columns:minmax(0,1fr)}
+.collab-heading,.repo-row,.sync-banner,.repo-log article,.repo-log article button,.repo-stats span,.repo-row strong,.contributors,.roster label{display:flex;align-items:center;gap:10px}
+.collab-heading,.repo-row,.contributors{flex-wrap:wrap}
+.collab-heading{justify-content:space-between}
+.collab-heading h2 svg{color:var(--accent);width:19px}
+.repo-summary,.repo-log,.repo-stats button,.invite,.team-guide>div,.roster label{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.repo-summary,.repo-log,.invite,.team-roles{padding:16px 18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.repo-row>span,.repo-row h2,.roster span{flex:1;min-width:0}
+.repo-row>span,.roster span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted)}
+.repo-row strong,.repo-log article>span{background:var(--raised);padding:5px 10px;border-radius:7px;color:var(--accent)}
+.sync-banner,.invite{background:color-mix(in srgb,var(--accent) 8%,var(--panel));padding:13px 15px;border-radius:10px}
+.sync-banner.current{background:color-mix(in srgb,#17b68a 11%,var(--panel))}
+.sync-banner>svg{color:var(--accent);flex:none}
+.current>svg{color:#15ae89}
+.sync-banner strong{font-size:16px}
+.tips{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.repo-summary summary{cursor:pointer;color:var(--ink);font-weight:600}
+.repo-summary pre{max-height:145px;overflow:auto;margin:10px 0;color:var(--muted)}
+.repo-stats,.team-guide,.roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.repo-stats button{text-align:left;padding:12px 16px}
+.repo-stats span{color:var(--muted);font-weight:600}
+.repo-stats button strong{font-size:25px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.repo-stats button[aria-pressed=true],.contributors button[aria-pressed=true],.repo-stats button:enabled:hover{border-color:var(--accent);background:color-mix(in srgb,var(--panel),var(--accent) 6%)}
+.repo-stats button[aria-pressed=true] span,.repo-log article>svg,.repo-log footer button{color:var(--accent)}
+.contributors button,.repo-log article button{border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12px}
+.contributors b{margin-left:6px;color:var(--accent)}
+.repo-log article{border-top:1px solid var(--line);padding-top:10px}
+.repo-log article div{flex:1;overflow-wrap:anywhere}
+.repo-log article>span{font-size:11px}
+.repo-log footer{text-align:right;word-spacing:6px}
+.repo-row select{max-width:190px}
+.team-guide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.team-guide>div,.roster label{padding:12px;background:color-mix(in srgb,var(--raised) 60%,var(--panel))}
+.team-guide b{color:var(--accent)}
+.team-roles{padding-inline:0}
+.team-roles h2{margin-right:auto}
+.team-roles input{max-width:260px}
+.roster{grid-template-columns:repeat(auto-fit,minmax(295px,1fr))}
+.roster b{border-radius:50%;background:var(--accent);color:var(--canvas);padding:5px;width:28px;text-align:center}
+.roster select{max-width:50%}
+@media(max-width:1130px){.repo-stats button{padding:10px}.repo-stats span{gap:5px}.repo-row h2{flex-basis:100%}.team-guide{gap:6px}.tips{font-size:11px}}

@@ -1,0 +1,25 @@
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+const {LocalDatabase}=require("../dist-electron/db"),{ExcelBridge}=require("../dist-electron/excelBridge");
+const {unzipSync,zipSync,strToU8,strFromU8}=require("fflate");
+test("native spreadsheet save back, conflict and missing Excel fallback",async t=>{
+ const home=fs.mkdtempSync(path.join(os.tmpdir(),"dmr-native-"));
+ t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+ const db=new LocalDatabase(home);await db.init();
+ const source=fs.readFileSync("test/fixtures/sample.xlsx");
+ const task=db.createTask({project_id:1,title:"Demo"},{add:[{name:"Demo.xlsx",bytes:Uint8Array.from(source).buffer}],remove:[]});
+ const id=task.images[0].id;
+ const bridge=new ExcelBridge(home,db,()=>{});
+ assert.equal(await bridge.open(task.id,id,"",()=>{}),false);
+ const file=path.join(home,id,"Demo.xlsx");
+ fs.mkdirSync(path.dirname(file));
+ const read=()=>Buffer.from(db.readTaskImage(task.id,id));
+ const s={file,id,task:task.id,hash:require("node:crypto").createHash("sha256").update(read()).digest("hex"),stamp:"",pid:1};
+ const parts=unzipSync(source),key="xl/worksheets/sheet1.xml";
+ parts[key]=strToU8(strFromU8(parts[key]).replace("</row>",'<c r="B1"><f>SUM(C1:C3)</f><v>6</v></c></row>'));
+ const updated=Buffer.from(zipSync(parts));fs.writeFileSync(file,updated);
+ bridge.sync(s,true);assert.deepEqual(read(),updated);
+ db.saveWorkbook(task.id,id,read(),Uint8Array.from(source).buffer);
+ parts[key]=strToU8(strFromU8(parts[key]).replace("SUM","MAX"));
+ fs.writeFileSync(file,zipSync(parts));assert.throws(()=>bridge.sync(s,true),/elsewhere/);
+ assert.deepEqual(read(),source);
+});
