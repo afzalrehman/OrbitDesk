@@ -30,9 +30,15 @@ From 1.1.0 onward, the Windows app checks this public GitHub repository for stab
 
 ## Quick tour
 
-[Download the captioned 48-second walkthrough (MP4)](https://github.com/afzalrehman/OrbitDesk/releases/latest/download/OrbitDesk-Walkthrough.mp4) or follow the highlighted controls below. All images use fictional projects.
+<p align="center">
+  <a href="https://github.com/afzalrehman/OrbitDesk/releases/download/v1.1.0/OrbitDesk-English-Tour.mp4"><img src="docs/english-tour.jpg" width="320" alt="Download the OrbitDesk product tour with English narration and captions"></a>
+</p>
 
-![Guided tour from creating Drift Maps to completing its first task and reviewing the dashboard](docs/tour.gif)
+**[Download the English video tour](https://github.com/afzalrehman/OrbitDesk/releases/download/v1.1.0/OrbitDesk-English-Tour.mp4)** · 2 min 30 sec · MP4 · 12 MB · English captions
+
+See how to launch a frontend and backend together, check incoming commits, plan the day, and pin a bug report above your editor. The tour also covers guest access, file transfers, reports and backups. All projects shown are fictional.
+
+[Watch in your browser on Muhammad Afzal’s portfolio](https://muhammadafzal.site/#orbitdesk)
 
 ## A day in OrbitDesk
 
