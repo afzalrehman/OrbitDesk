@@ -1,5 +1,6 @@
 import { app, BrowserWindow, shell, clipboard, dialog, globalShortcut, ipcMain, Menu, nativeImage, Notification, powerMonitor, Tray } from "electron";
 import path from "path";
+import { registerUpdates } from "./updates";
 import { registerLocalSchedule } from "./localSchedule";
 import { cleanImageDrags, startImageDrag } from "./imageDrag";
 import { PinnedTaskWindows } from "./pinnedTask";
@@ -600,13 +601,14 @@ function registerIpcHandlers() {
     };
   });
 
-  registerLocalSchedule(app.getPath("userData"), ()=>mainWindow?.webContents, async (file,key,safety)=>{
+  const updateBackup=registerLocalSchedule(app.getPath("userData"), ()=>mainWindow?.webContents, async (file,key,safety)=>{
     guests.stop();
     const restored = await backups.restoreHistory(file,key,safety,stopAllCommands);
     pinnedTask.closeAll();
     setTimeout(()=>mainWindow?.webContents.reload(),600);
     return restored;
   });
+  registerUpdates(()=>mainWindow,()=>updateBackup((file,key)=>backups.saveUpdateCopy(file,key)));
   ipcMain.handle("backup:status", () => backups.status());
   ipcMain.handle("backup:connect", (_event, connection: MailConnection) => backups.connect(connection));
   ipcMain.handle("backup:disconnect", () => backups.disconnect());

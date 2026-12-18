@@ -383,6 +383,11 @@ async function run() {
     if (process.argv.includes("--schedule-only")) {
       await click(".desktop-sidebar nav button","Settings");
       await until(()=>evaluate("Boolean(document.querySelector('.local-backup'))"),"local schedule");
+      const updateStatus=await evaluate("window.api.updateAction('status')");
+      assert.equal(updateStatus.current,require("../package.json").version);
+      assert.equal(updateStatus.installed,false);
+      assert.ok(await evaluate("document.querySelector('.orbit-update').innerText.includes('Check for updates')"));
+      assert.ok(await evaluate("document.querySelector('.desktop-status').innerText.includes('v"+updateStatus.current+"')"));
       await click(".local-backup input[role=switch]");
       await fill(".local-backup input[type=time]","15:37");
       assert.equal(await evaluate("document.querySelector('.backup-retention input').checked"),false);

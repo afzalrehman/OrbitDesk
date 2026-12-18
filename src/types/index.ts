@@ -298,6 +298,8 @@ export interface DesktopAPI {
   saveSettings: (partial: Partial<AppSettings>) => Promise<AppSettings>;
   notify: (title: string, body: string) => Promise<void>;
 
+  updateAction: (action:"status"|"install"|"check"|"notes")=>Promise<import("../../electron/releaseCheck").UpdateState>;
+  onUpdateState: (cb:(value:import("../../electron/releaseCheck").UpdateState)=>void)=>()=>void;
   windowMinimize: () => Promise<void>;
   windowToggleMaximize: () => Promise<boolean>;
   windowClose: () => Promise<void>;

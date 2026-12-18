@@ -19,6 +19,7 @@ import { formatStopwatch, formatClock, todayISO } from "./utils/time";
 import { playChime } from "./utils/sound";
 import { applyTheme, readTheme, rememberTheme, type Theme } from "./utils/theme";
 import InboxButton from "./components/FileInbox";
+import { UpdatePanel, useUpdates } from "./components/UpdatePanel";
 import TitleBar from "./components/TitleBar";
 import CommandPalette from "./components/CommandPalette";
 
@@ -37,6 +38,7 @@ import type { DashboardTaskUpdate } from "./pages/MyTasks";
 type TabKey = "dashboard" | "projects" | "breakdown" | "calendar" | "timeline" | "devhub" | "settings";
 
 export default function App() {
+  const software=useUpdates();
   const [tab, setTab] = useState<TabKey>("dashboard");
   const [projects, setProjects] = useState<Project[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -353,6 +355,7 @@ export default function App() {
         onThemeToggle={() => changeTheme(theme === "dark" ? "light" : "dark")}
       />
 
+      {tab!=="settings" && <UpdatePanel state={software}/>}
       {/* 2. Desktop Body (Sidebar + Main Workspace) */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Native Compact Sidebar */}
@@ -694,7 +697,7 @@ export default function App() {
             <kbd className="font-mono text-cyan-300/90">Ctrl+Shift+D</kbd> Show app
           </span>
           <span className="text-slate-700">|</span>
-          <span className="text-slate-500 font-mono">v1.0.0</span>
+          <span className="text-slate-500 font-mono">{software && "v"+software.current}</span>
         </div>
       </footer>
 

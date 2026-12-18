@@ -194,4 +194,15 @@ export function registerLocalSchedule(profile: string, dashboard:()=>Electron.We
       return status();
     } finally {saving=false;}
   });
+  return async (save:(destination:string,passphrase:string)=>Promise<void>)=>{
+    if(saving || changingHistory) throw Error("Backup settings or history are busy. Try again.");
+    const destination=path.join(root,"Before-update-"+new Date().toISOString().replace(/:/g,"-")+"-"+randomUUID()+".dmrbackup");
+    if(!fs.existsSync(key)){
+      if(fs.existsSync(file) || root===legacy || (fs.existsSync(root) && fs.readdirSync(root).some(name=>name.endsWith(".dmrbackup"))))
+        throw Error("Recovery key missing. Restore passphrase.txt before continuing.");
+      fs.mkdirSync(path.dirname(key),{recursive:true});
+      fs.writeFileSync(key,randomBytes(32).toString("hex"),{flag:"wx",flush:true});
+    }
+    await save(destination,fs.readFileSync(key,"utf8").trim());
+  };
 }

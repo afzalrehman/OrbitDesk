@@ -1,6 +1,6 @@
 {
   "name": "daily-maintain-routine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Windows desktop app for projects, tasks, focus sessions and team collaboration",
   "main": "dist-electron/main.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "dev:electron": "npm run build:electron && wait-on http://localhost:5175 && electron . --dev-renderer",
     "build:electron": "tsc -p tsconfig.electron.json && esbuild scripts/daily-backup.cjs --bundle --platform=node --outfile=dist-electron/daily-backup.cjs && esbuild src/guest.tsx --bundle --platform=browser --jsx=automatic --minify --outfile=dist-electron/guest-web.js",
     "build:renderer": "vite build",
-    "test": "npm run build:electron && node --test test/db.test.cjs test/backup.test.cjs test/daily-backup.test.cjs test/collaboration.test.cjs test/native-excel.test.cjs test/guest.test.cjs test/inbox.test.cjs",
+    "test": "npm run build:electron && node --test test/updates.test.cjs test/db.test.cjs test/backup.test.cjs test/daily-backup.test.cjs test/collaboration.test.cjs test/native-excel.test.cjs test/guest.test.cjs test/inbox.test.cjs",
     "test:desktop": "npm run build && node test/desktop-smoke.cjs",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && npm run build:renderer && npm run build:electron",

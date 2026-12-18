@@ -240,3 +240,9 @@
 .archive-title strong {font-weight:600;font-variant-numeric:tabular-nums}
 .completion-row {align-items:end}
 .completion-row .work-button {flex:0 0 auto}
+.orbit-update { display:flex; align-items:center; gap:12px; font-size:13px; flex-shrink:0; }
+.orbit-update > svg { color:var(--accent); flex-shrink:0; }
+.orbit-update p { color:var(--muted); font-size:12px; margin-top:3px; overflow-wrap:anywhere; }
+.orbit-update progress { display:block; margin:7px 0 2px; height:5px; width:100%; accent-color:var(--accent); }
+.orbit-banner { padding:10px 18px; border-bottom:1px solid var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.orbit-update .work-button { white-space:nowrap; }

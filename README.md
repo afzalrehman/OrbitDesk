@@ -18,6 +18,16 @@
 
 The Windows binaries are unsigned. Windows may show a publisher warning. Verify the download against the release’s SHA256SUMS.txt with `Get-FileHash .\OrbitDesk-Setup-x64.exe` in PowerShell. Before updating, save edits and verify a backup. Setup closes the running app, including the tray window.
 
+## Updating OrbitDesk
+
+**Using 1.0.0?** Download and run the [Windows installer](https://github.com/afzalrehman/OrbitDesk/releases/latest/download/OrbitDesk-Setup-x64.exe) once to get the updater. Keep your existing profile. Save unfinished work and check your backup first.
+
+From 1.1.0 onward, the Windows app checks this public GitHub repository for stable releases shortly after launch and every six hours. Open **Settings → Check for updates** to check now. The request includes your OrbitDesk version. It does not upload your projects.
+
+- Choose **Update & restart** when ready. Save any edits and stop important transfers first. Active links and project commands close during installation.
+- OrbitDesk checks the installer's size and SHA-256 against GitHub's release metadata and verifies an encrypted safety copy of your saved data and task attachments before running setup. If verification fails, installation stops. Look for **Safety copy** in backup history. Keep the recovery key safe.
+- Portable users can follow the release link to extract the latest ZIP into a fresh folder. Automatic installation is for installed Windows copies only.
+
 ## Quick tour
 
 [Download the captioned 48-second walkthrough (MP4)](https://github.com/afzalrehman/OrbitDesk/releases/latest/download/OrbitDesk-Walkthrough.mp4) or follow the highlighted controls below. All images use fictional projects.

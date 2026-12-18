@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Save, Send, Mail, Sliders, Loader2, CheckCircle2, ShieldAlert, Wand2, Plus, Trash2, Power, Sun, Moon } from "lucide-react";
 import type { AppSettings, AutoRule, Project } from "../types";
 import type { Theme } from "../utils/theme";
+import { UpdatePanel, useUpdates } from "../components/UpdatePanel";
 import BackupPanel from "../components/BackupPanel";
 
 export default function SettingsPage({
@@ -15,6 +16,7 @@ export default function SettingsPage({
   onThemeChange: (theme: Theme) => void;
   onSettingsChanged?: () => void;
 }) {
+  const updates=useUpdates();
   const [form, setForm] = useState<AppSettings | null>(null);
   const [rules, setRules] = useState<AutoRule[]>([]);
   const [newKeyword, setNewKeyword] = useState("");
@@ -126,6 +128,7 @@ export default function SettingsPage({
         </div>
       </section>
 
+      <UpdatePanel state={updates} settings/>
       <BackupPanel />
 
       {/* Tracker Settings */}

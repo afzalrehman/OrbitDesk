@@ -1,6 +1,12 @@
 import { contextBridge, ipcRenderer } from "electron";
 
 contextBridge.exposeInMainWorld("api", {
+  updateAction: (action:string) => ipcRenderer.invoke("updates:action",action),
+  onUpdateState: (cb:(status:import("./releaseCheck").UpdateState)=>void) => {
+    const handler=(_:Electron.IpcRendererEvent,status:import("./releaseCheck").UpdateState)=>cb(status);
+    ipcRenderer.on("updates:state",handler);
+    return ()=>{ipcRenderer.removeListener("updates:state",handler);};
+  },
   // Projects
   listProjects: () => ipcRenderer.invoke("projects:list"),
   createProject: (input: any) => ipcRenderer.invoke("projects:create", input),

@@ -140,6 +140,29 @@ export class BackupService {
     return this.status();
   }
 
+  async saveUpdateCopy(destination: string, passphrase: string) {
+    return this.operate(() => this.withTemp(async directory => {
+      validatePassphrase(passphrase);
+      const snapshot = this.db.createBackupSnapshot(directory);
+      const temp = destination + "." + randomUUID() + ".tmp";
+      try {
+        await createArchive(snapshot, temp, passphrase);
+        const check = await readArchive(temp, directory, passphrase);
+        if (!snapshot.database.equals(check.database) || snapshot.attachments.length !== check.attachments.length)
+          throw Error("Safety copy verification failed.");
+        for (const [i,item] of snapshot.attachments.entries()) {
+          const other = check.attachments[i];
+          if (item.id !== other.id || item.size !== other.size ||
+              !(await fs.promises.readFile(item.file)).equals(await fs.promises.readFile(other.file)))
+            throw Error("Attachment verification failed.");
+        }
+        await rename(temp, destination);
+      } finally {
+        await rm(temp, {force:true});
+      }
+    }));
+  }
+
   async saveLocal(destination: string, passphrase: string) {
     return this.operate(() => this.withTemp(async (directory) => {
       validatePassphrase(passphrase);
