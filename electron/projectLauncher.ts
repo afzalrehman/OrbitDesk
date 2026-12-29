@@ -110,16 +110,18 @@ export function startCommands(projectId: number, root: string, commands: LaunchC
       if (!statSync(cwd, { throwIfNoEntry: false })?.isDirectory()) {
         throw new Error("Working directory does not exist. " + cwd);
       }
-      const env = pythonVenv ? pythonEnvironment(cwd, pythonVenv) : undefined;
+      const env = pythonVenv ? pythonEnvironment(cwd, pythonVenv) : { ...process.env };
+      // Piped Python output defaults to the Windows code page, where printing an emoji or Urdu text crashes the command.
+      env.PYTHONIOENCODING ||= "utf-8";
       const script = "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n" +
         "$ErrorActionPreference = 'Stop'\n$ProgressPreference = 'SilentlyContinue'\n" +
         "$npmCommand = Get-Command npm.cmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1\n" +
         "if ($npmCommand -and (Get-Command npm -ErrorAction SilentlyContinue).CommandType -eq 'ExternalScript') { Set-Alias -Name npm -Value $npmCommand.Source }\n" +
-        (env?.VIRTUAL_ENV ? activationScript(env.VIRTUAL_ENV) : "") +
+        (pythonVenv && env.VIRTUAL_ENV ? activationScript(env.VIRTUAL_ENV) : "") +
         command + "\nif ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }";
       const child = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive",
         // Windows blocks local scripts such as Activate.ps1 by default. This applies to this process only.
-        ...(env ? ["-ExecutionPolicy", "RemoteSigned"] : []), "-OutputFormat", "Text", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")], {
+        ...(pythonVenv ? ["-ExecutionPolicy", "RemoteSigned"] : []), "-OutputFormat", "Text", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")], {
         cwd,
         env,
         windowsHide: true,
