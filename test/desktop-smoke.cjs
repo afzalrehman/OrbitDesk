@@ -1076,9 +1076,10 @@ async function run() {
     await mkdir(path.dirname(virtualPython), { recursive: true });
     await link(process.execPath, virtualPython).catch(() => copyFile(process.execPath, virtualPython));
     await writeFile(path.join(virtualEnv, "pyvenv.cfg"), "Fixture for Windows command lookup");
+    await writeFile(path.join(virtualEnv, "Scripts", "Activate.ps1"), "$env:VENV_ACTIVATED = 'yes'");
     await writeFile(path.join(root, "backend", "venv-check.cjs"),
       "const assert = require('node:assert/strict'); const path = require('node:path'); "
-      + "assert.equal(process.env.VIRTUAL_ENV, path.resolve('custom env')); "
+      + "assert.equal(process.env.VENV_ACTIVATED, 'yes'); assert.equal(process.env.VIRTUAL_ENV, path.resolve('custom env')); "
       + "assert.equal(process.execPath, path.resolve('custom env/Scripts/python.exe')); require('./server.cjs');");
     for (const [index, service] of ["backend", "frontend"].entries()) {
       await click("main button", "Add command");
@@ -1127,9 +1128,9 @@ async function run() {
     const statuses = await until(async () => {
       const rows = await evaluate("window.api.projectCommandStatus(" + projectId + ")");
       if (rows.some((row) => row.state === "failed")) throw new Error(JSON.stringify(rows));
-      return rows.length === 2 && rows.every((row) => row.state === "running" && /^\d+\s*$/.test(row.output)) ? rows : null;
+      return rows.length === 2 && rows.every((row) => row.state === "running" && /^(Activated: .+\r?\n)?\d+\s*$/.test(row.output)) ? rows : null;
     }, "two HTTP services starting in their own folders");
-    const ports = statuses.map((row) => Number(row.output.trim()));
+    const ports = statuses.map((row) => Number(row.output.trim().split(/\r?\n/).at(-1)));
     for (const [index, port] of ports.entries()) {
       assert.equal(await fetch("http://127.0.0.1:" + port).then((res) => res.text()), statuses[index].name);
     }

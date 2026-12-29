@@ -59,6 +59,17 @@ function pythonEnvironment(cwd: string, folder: string): NodeJS.ProcessEnv {
   return env;
 }
 
+// The environment is already on PATH, so commands still use it if the activation script is missing or blocked.
+function activationScript(venv: string): string {
+  const quote = (value: string) => "'" + value.replace(/['\u2018\u2019\u201a\u201b]/g, "$&$&") + "'";
+  const activate = path.join(venv, "Scripts", "Activate.ps1");
+  if (!statSync(activate, { throwIfNoEntry: false })?.isFile()) {
+    return "Write-Output " + quote("Using Python environment: " + venv) + "\n";
+  }
+  return "try { . " + quote(activate) + "; Write-Output " + quote("Activated: " + activate) + " }\n" +
+    "catch { Write-Output (" + quote("Could not run " + activate + ". Using the environment directly. ") + " + $_.Exception.Message) }\n";
+}
+
 export function workspaceStatus(projectId: number): CommandStatus[] {
   return Array.from(projects.get(projectId)?.values() ?? [], (run) => run.status);
 }
@@ -104,8 +115,11 @@ export function startCommands(projectId: number, root: string, commands: LaunchC
         "$ErrorActionPreference = 'Stop'\n$ProgressPreference = 'SilentlyContinue'\n" +
         "$npmCommand = Get-Command npm.cmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1\n" +
         "if ($npmCommand -and (Get-Command npm -ErrorAction SilentlyContinue).CommandType -eq 'ExternalScript') { Set-Alias -Name npm -Value $npmCommand.Source }\n" +
+        (env?.VIRTUAL_ENV ? activationScript(env.VIRTUAL_ENV) : "") +
         command + "\nif ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }";
-      const child = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-OutputFormat", "Text", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")], {
+      const child = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive",
+        // Windows blocks local scripts such as Activate.ps1 by default. This applies to this process only.
+        ...(env ? ["-ExecutionPolicy", "RemoteSigned"] : []), "-OutputFormat", "Text", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")], {
         cwd,
         env,
         windowsHide: true,
